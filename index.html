@@ -222,7 +222,7 @@ function calcTotal() {
   document.querySelectorAll("select").forEach(sel => {
     total += parseFloat(sel.value || 0);
   });
-  document.getElementById("total").textContent = `總評分：${total.toFixed(2)}`;
+  document.getElementById("total").textContent = `總評分：${total.toFixed(1)}`;
 }
 
 // 初始化
