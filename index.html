@@ -1,32 +1,146 @@
 <!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#121218">
-  <title>死龍屬性評分計算器</title>
-  <style>
-    * { box-sizing: border-box; }
-    html, body { min-height: 100%; margin: 0; }
-    body {
-      min-height: 100vh;
-      padding: 24px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background-color: #121218;
-      color: #e0e0e0;
-      font-family: system-ui, -apple-system, "Noto Sans TC", sans-serif;
-      text-align: center;
-    }
-    p { margin: 0; line-height: 1.8; }
-    a { color: #00e5ff; overflow-wrap: anywhere; }
-  </style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- 自動轉跳核心設定：3 秒後前往新網址 -->
+    <meta http-equiv="refresh" content="3; url=https://add1010751.github.io/Elsword-Tools/tools/Nebulon-Suit-Armor/index.html">
+    <title>工具已遷移 | Elsword Tools</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-main: #f8fafc;
+            --text-sub: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+        }
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans TC", sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 16px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+            max-width: 480px;
+            width: 100%;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .spinner {
+            width: 48px;
+            height: 48px;
+            border: 4px solid rgba(56, 189, 248, 0.2);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1.5rem;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        h1 {
+            font-size: 1.5rem;
+            margin-bottom: 0.75rem;
+            font-weight: 600;
+        }
+        p {
+            color: var(--text-sub);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+        .countdown {
+            color: var(--accent);
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+        .btn {
+            display: inline-block;
+            background-color: var(--accent);
+            color: #0f172a;
+            text-decoration: none;
+            padding: 0.75rem 1.75rem;
+            border-radius: 8px;
+            font-weight: 600;
+            transition: background-color 0.2s, transform 0.1s;
+        }
+        .btn:hover {
+            background-color: var(--accent-hover);
+            transform: translateY(-1px);
+        }
+        .url-hint {
+            margin-top: 1.25rem;
+            font-size: 0.75rem;
+            color: #64748b;
+            word-break: break-all;
+        }
+    </style>
 </head>
 <body>
-  <main>
-    <p>功能已遷移至下方網址:</p>
-    <p><a href="https://add1010751.github.io/undead-dragon/">https://add1010751.github.io/undead-dragon/</a></p>
-  </main>
+    <div class="card">
+        <div class="spinner"></div>
+        <h1>工具已整合遷移！</h1>
+        <p>
+            本工具已搬遷至全新的網址整合。<br>
+            頁面將在 <span id="timer" class="countdown">3</span> 秒後自動為您轉跳...
+        </p>
+        <a id="redirect-link" href="https://add1010751.github.io/Elsword-Tools/tools/Nebulon-Suit-Armor/index.html" class="btn">
+            立即前往新頁面
+        </a>
+        <div class="url-hint">
+            新網址：<span id="target-url">https://add1010751.github.io/Elsword-Tools</span>
+        </div>
+    </div>
+
+    <script>
+        // 預設轉跳目標
+        let targetUrl = "https://add1010751.github.io/Elsword-Tools";
+
+        // 檢查目前的網址路徑，若你需要「各自對應到不同工具」，只需把下方註解打開並修改對應網址即可：
+        
+        const path = window.location.pathname.toLowerCase();
+        if (path.includes('ice-simulator')) {
+            targetUrl = "https://add1010751.github.io/Elsword-Tools/tools/ice-simulator/index.html";
+        } else if (path.includes('undead-dragon')) {
+            targetUrl = "https://add1010751.github.io/Elsword-Tools/tools/undead-dragon/index.html";
+        } else if (path.includes('nebulon-suit-armor')) {
+            targetUrl = "https://add1010751.github.io/Elsword-Tools/tools/Nebulon-Suit-Armor/index.html";
+        } else if (path.includes('elsword_strengthen')) {
+            targetUrl = "https://add1010751.github.io/Elsword-Tools/tools/Elsword_Strengthen/index.html";
+        } else if (path.includes('artifact-equipment-effect-transmute')) {
+            targetUrl = "https://add1010751.github.io/Elsword-Tools/tools/Artifact-Equipment-Effect-Transmute/index.html";
+        }
+        
+
+        // 更新按鈕與顯示文字
+        document.getElementById('redirect-link').href = targetUrl;
+        document.getElementById('target-url').textContent = targetUrl;
+
+        // 倒數計時與轉跳邏輯
+        let seconds = 3;
+        const timerEl = document.getElementById('timer');
+        const interval = setInterval(() => {
+            seconds--;
+            timerEl.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(interval);
+                window.location.replace(targetUrl);
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
